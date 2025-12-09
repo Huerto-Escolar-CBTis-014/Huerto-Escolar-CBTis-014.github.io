@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Huerto Escolar CBTis14 — Premium</title>
+
+  <!-- Fuentes (puedes cambiarlas) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  /* ============================ VARIABLES Y RESET ============================ */
+  :root{
+    --cafe-noir: #4C3D19;
+    --kombu-green: #354024;
+    --moss-green: #889063;
+    --tan: #CFBB99;
+    --bone: #E5D7C4;
+    --bg-color: #f6f5f1;
+    --white: #ffffff;
+    --shadow: 0 8px 24px rgba(53,64,36,0.12);
+    --radius: 12px;
+    --glass: rgba(255,255,255,0.6);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:var(--cafe-noir);
+    background: linear-gradient(180deg,var(--bg-color) 0%, #fdfcf8 100%);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    scroll-behavior:smooth;
+  }
+
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+/* =================== HEADER / NAV =================== */
+  header{
+    position:fixed;
+    width: 100%;
+    top:0;
+    z-index:1200;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 6%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid rgba(133,153,110,0.06);
+  }
+
+  .logo-container{
+    display:flex;gap:14px;align-items:center;
+  }
+  .logo{height:46px; width:auto; display:inline-block;}
+  header h1{font-size:1.2rem;color:var(--kombu-green); font-weight:700}
+
+  nav{
+    
+
+
+  }
+  nav ul{display:flex;gap:26px;align-items:center;list-style:none}
+  nav a{
+    padding:8px 6px;
+    font-weight:600;
+    color:var(--cafe-noir);
+    position:relative;
+    border-radius:8px;
+  }
+  nav a:hover{color:var(--moss-green)}
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:3px;
+    background: linear-gradient(90deg,var(--moss-green),var(--kombu-green));
+    transition:width .28s ease;
+    border-radius:2px;
+  }
+  nav a:hover::after{width:100%}
+
+/* =================== HERO =================== */
+  .hero{
+    height:86vh;
+    min-height:520px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 6%;
+    position:relative;
+    color:var(--white);
+    background-image: linear-gradient(180deg, rgba(75, 87, 55, 0.45), rgba(76,61,25,0.45)), url('h.jpeg');
+    background-size:cover;
+    background-position:center;
+  }
+
+  .hero .hero-inner{
+    max-width:980px;
+    z-index:2;
+    backdrop-filter: blur(0.5px);
+  }
+  .hero h2{font-size:3.1rem;line-height:1.02;margin-bottom:12px; text-shadow:0 8px 30px rgba(0,0,0,0.35)}
+  .hero p{font-size:1.25rem;margin-bottom:22px;opacity:.95}
+
+  .cta-button{
+    display:inline-block;
+    padding:14px 34px;
+    background: linear-gradient(90deg,var(--moss-green),var(--kombu-green));
+    color:var(--white);
+    border-radius:40px;
+    border:none;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow: var(--shadow);
+    transform-origin:center;
+    transition:transform .22s ease, box-shadow .22s;
+  }
+  .cta-button:hover{ transform:translateY(-4px) scale(1.02)}
+
+/* decorativo: onda suave para transicion de secciones */
+  .wave-down{ display:block; width:100%; transform:translateY(2px)}
+
+/* =================== SECCIONES (GENERAL) =================== */
+  main{overflow-x:hidden}
+  section{
+    padding:84px 6%;
+    min-height:72vh;
+    background:transparent;
+    position:relative;
+    opacity:0;
+    transform: translateY(40px);
+    transition: opacity .9s cubic-bezier(.2,.9,.3,1), transform .9s cubic-bezier(.2,.9,.3,1);
+  }
+  section.visible{ opacity:1; transform:translateY(0) }
+
+  section h2{
+    font-size:2.4rem;
+    color:var(--kombu-green);
+    text-align:center;
+    margin-bottom:18px;
+    font-weight:700;
+    position:relative;
+  }
+  section h2::after{
+    content:"";
+    display:block; width:72px;height:4px;background:var(--moss-green);margin:12px auto 0;border-radius:3px;
+  }
+
+/* =================== PLANTAS: buscador, filtros y tarjetas =================== */
+  .plant-section{ background:linear-gradient(180deg, rgba(250,250,246,0.9), rgba(245,240,232,0.95)); padding-bottom:60px}
+  .search-container{ display:flex; justify-content:center; gap:10px; margin-bottom:18px; flex-wrap:wrap}
+  #searchPlant{
+    width:360px; padding:12px 16px; border-radius:999px; border:2px solid var(--tan);
+    outline:none; background:var(--white); box-shadow:0 4px 18px rgba(0,0,0,0.04)
+  }
+  #searchPlant:focus{ border-color:var(--moss-green) }
+
+  #searchBtn{
+    width:46px;height:46px;border-radius:50%; border:none; background:var(--kombu-green); color:var(--white); cursor:pointer;
+    display:grid;place-items:center; box-shadow:var(--shadow)
+  }
+
+  .filter-buttons{ display:flex; justify-content:center; gap:12px; margin-bottom:34px; flex-wrap:wrap}
+  .filter-btn{
+    padding:8px 18px; border-radius:999px; border:2px solid var(--kombu-green);
+    background:transparent; color:var(--kombu-green); font-weight:700; cursor:pointer; transition:all .22s;
+  }
+  .filter-btn.active, .filter-btn:hover{
+    background:linear-gradient(90deg,var(--moss-green),var(--kombu-green));
+    color:var(--white); box-shadow:var(--shadow);
+  }
+
+  .plant-container{
+    display:grid; gap:28px;
+    grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+  }
+
+  .plant-card{
+    background:var(--white); border-radius:14px; overflow:hidden; box-shadow:var(--shadow);
+    border:1px solid rgba(200,180,150,0.12); transition:transform .25s ease, box-shadow .25s;
+  }
+  .plant-card:hover{ transform:translateY(-8px); box-shadow:0 18px 40px rgba(0,0,0,0.12) }
+
+  .plant-card img{ width:100%; height:180px; object-fit:cover; display:block }
+  .plant-card .card-body{ padding:14px 16px }
+  .plant-card h3{ margin-bottom:8px; color:var(--kombu-green); font-size:1.05rem }
+  .plant-card p{ color:#556; font-size:.94rem; margin-bottom:8px }
+  .plant-meta{ display:flex; gap:10px; align-items:center; font-size:.85rem; color:#7d7d7d }
+
+/* =================== GALERÍA =================== */
+  .gallery-section{ background:transparent }
+  .gallery-container{
+    display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap;
+  }
+  .gallery-photo{
+    width:320px; height:220px; border-radius:12px; overflow:hidden; box-shadow:var(--shadow);
+    background-size:cover; background-position:center; transition:transform .28s;
+  }
+  .gallery-photo:hover{ transform:translateY(-6px) scale(1.02) }
+
+  .gallery-controls{ display:flex; justify-content:center; gap:16px; align-items:center; margin-top:18px }
+  .gallery-controls button{
+    width:46px;height:46px;border-radius:50%; border:none;background:var(--kombu-green); color:white; cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,0.12)
+  }
+
+/* =================== CONTACTO =================== */
+  .contact-container{ display:grid; grid-template-columns:1fr 1fr; gap:32px; max-width:1100px; margin:0 auto }
+  .contact-info{ background:linear-gradient(180deg,var(--kombu-green), #2a452f); color:var(--bone); padding:26px; border-radius:14px }
+  .volunteer-form{ background:var(--white); padding:26px; border-radius:14px; box-shadow:var(--shadow) }
+  .form-group{ margin-bottom:14px }
+  .form-group input, .form-group textarea{
+    width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e4dcd0; outline:none
+  }
+  .form-group input:focus, .form-group textarea:focus{ border-color:var(--moss-green) }
+  .submit-btn{ padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--kombu-green),var(--moss-green)); color:white; font-weight:700; cursor:pointer }
+
+/* =================== MODAL =================== */
+  .modal{ display:none; position:fixed; inset:0; z-index:2200; background:rgba(20,30,20,0.55); align-items:center; justify-content:center; padding:32px }
+  .modal.show{ display:flex }
+  .modal-content{ width:100%; max-width:760px; background:var(--white); border-radius:12px; padding:20px; box-shadow:0 20px 40px rgba(0,0,0,0.3); position:relative }
+  .close-modal{ position:absolute; top:12px; right:12px; font-size:22px; cursor:pointer; color:var(--cafe-noir) }
+
+/* =================== FOOTER =================== */
+  footer{ background:var(--cafe-noir); color:var(--bone); padding:40px 6% }
+  .footer-content{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px }
+
+/* =================== RESPONSIVE =================== */
+  @media (max-width:992px){
+    .hero h2{ font-size:2.4rem }
+    .contact-container{ grid-template-columns:1fr; }
+    header{ padding:10px 4% }
+    nav ul{ gap:14px }
+  }
+  @media (max-width:640px){
+    .hero{ height:70vh; min-height:420px }
+    .plant-container{ grid-template-columns:repeat(auto-fill, minmax(200px,1fr)) }
+    .gallery-photo{ width:46%; height:150px }
+  }
+  .info-huerto-section {
+    padding: 6rem 2rem;
+    background: #f3f8f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-container {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.info-text h2 {
+    font-size: 2.6rem;
+    color: #2f5e3d;
+    margin-bottom: 1.2rem;
+}
+
+.info-text p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 1.2rem;
+}
+
+.info-images {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-images img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.info-images img:hover {
+    transform: scale(1.03);
+}
+
+/* Responsivo */
+@media (max-width: 850px) {
+    .info-container {
+        grid-template-columns: 1fr;
+    }
+
+    .info-images {
+        flex-direction: row;
+    }
+
+    .info-images img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    .info-images {
+        flex-direction: column;
+    }
+
+    .info-images img {
+        height: auto;
+    }
+}
+/*-------------------------------------------------- SECCIÓN ¿QUÉ ES UN HUERTO? --------------------------------------------------*/
+.info-huerto-section {
+    background-color: var(--bone);
+    padding: 120px 30px;
+}
+
+.huerto-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.huerto-text h2 {
+    font-size: 2.8rem;
+    color: var(--kombu-green);
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.huerto-text .intro {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.benefit-card {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    border: 1px solid var(--tan);
+    transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-6px);
+}
+
+.benefit-card i {
+    font-size: 2rem;
+    color: var(--moss-green);
+    margin-bottom: 10px;
+}
+
+.benefit-card h3 {
+    color: var(--kombu-green);
+    margin-bottom: 10px;
+}
+
+.huerto-text .closing {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    color: #4a4a4a;
+}
+
+.huerto-image img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    object-fit: cover;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .huerto-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .huerto-text h2 {
+        text-align: center;
+    }
+}
+/* ------------------------------------------------------------------ */
+/* ESTADÍSTICA DESTACADA (SECCIÓN ¿QUÉ ES UN HUERTO?) */
+/* ------------------------------------------------------------------ */
+
+.huerto-stat {
+    margin-top: 40px;
+    background: linear-gradient(135deg, var(--kombu-green), var(--moss-green));
+    padding: 40px 20px;
+    border-radius: 20px;
+    text-align: center;
+    color: var(--bone);
+    box-shadow: var(--shadow);
+    transform: translateY(0);
+    animation: fadeUp 1s ease both;
+}
+
+.stat-number {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--white);
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+    letter-spacing: -2px;
+}
+
+.stat-text {
+    margin-top: 10px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.3;
+    color: var(--bone);
+}
+
+/* Animación suave al aparecer */
+@keyframes fadeUp {
+    0% { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+/* --- SECCIÓN: Vida de una Planta (Diseño Premium) --- */
+
+.vida-planta-section {
+    padding: 90px 8%;
+    background: linear-gradient(to bottom, #ffffff, #f4fff7);
+    position: relative;
+}
+
+.planta-title-area {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.planta-title-area h2 {
+    font-size: 3rem;
+    color: #144d2a;
+    font-weight: 800;
+}
+
+.planta-subtitle {
+    font-size: 1.2rem;
+    color: #37784f;
+    opacity: 0.85;
+    margin-top: 10px;
+}
+
+.planta-container {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+/* Texto */
+.planta-text p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.planta-benefits-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.planta-benefits-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(46, 139, 87, 0.08);
+    border-radius: 12px;
+    padding: 10px 15px;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+}
+
+.planta-benefits-list li:hover {
+    background: rgba(46, 139, 87, 0.15);
+}
+
+/* Recuadro especial de curiosidad */
+.planta-curiosidad {
+    margin-top: 30px;
+    background: #e7ffe9;
+    padding: 20px 25px;
+    border-left: 6px solid #2e8b57;
+    border-radius: 15px;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.1);
+}
+
+.planta-curiosidad h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    color: #1e5f36;
+}
+
+/* Imagen */
+.planta-image-container {
+    position: relative;
+    width: 50%;
+}
+
+.planta-image {
+    width: 100%;
+    border-radius: 35px;
+    box-shadow: 0 18px 35px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+}
+
+.planta-image:hover {
+    transform: scale(1.03);
+    box-shadow: 0 22px 45px rgba(0,0,0,0.25);
+}
+
+/* Tarjeta estadística */
+.planta-stat-card {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 18px 28px;
+    background: linear-gradient(135deg, #4ca96b, #72e09a);
+    color: white;
+    border-radius: 20px;
+    text-align: center;
+    width: 80%;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    animation: statPop 0.7s ease forwards;
+}
+
+.planta-stat-card h3 {
+    margin: 0;
+    font-size: 2.4rem;
+    font-weight: 900;
+}
+
+/* Animaciones */
+@keyframes statPop {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.6); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .planta-container {
+        flex-direction: column;
+    }
+
+    .planta-image-container {
+        width: 100%;
+    }
+
+    .planta-stat-card {
+        width: 90%;
+    }
+}
+/* --- MOTIVACIÓN PARA PARTICIPAR EN EL HUERTO --- */
+
+.participa-huerto-intro {
+    background: linear-gradient(to bottom, #eafff1, #ffffff);
+    padding: 45px 40px;
+    border-radius: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.participa-title {
+    text-align: center;
+    color: #1b5e34;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.participa-text {
+    text-align: center;
+    font-size: 1.15rem;
+    color: #2d6d47;
+    max-width: 800px;
+    margin: 0 auto 35px auto;
+    line-height: 1.7;
+}
+
+.participa-benefits {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.participa-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px 20px;
+    width: 260px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.participa-card span {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.participa-card h4 {
+    color: #1b5e34;
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.participa-card p {
+    color: #377957;
+    font-size: 1rem;
+}
+
+.participa-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 30px rgba(0,0,0,0.15);
+}
+
+.participa-quote {
+    margin-top: 25px;
+    background: #e3ffe8;
+    padding: 20px;
+    border-left: 6px solid #2e8b57;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #2f6849;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+}
+
+@media (max-width: 768px) {
+    .participa-card {
+        width: 100%;
+    }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img src="logocebetis.png" alt="Logo CBTis14" class="logo" onerror="this.style.display='none'">
+      <h1>Huerto Escolar CBTis14</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#que-es">¿Qué es un Huerto?</a></li>
+        <li><a href="#vida-planta">Vida de una Planta</a></li>
+        <li><a href="#plantas">Plantas</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / INICIO -->
+    <section id="inicio" class="hero" aria-label="Inicio">
+      <div class="hero-inner">
+        <h2>Bienvenidos al Huerto Escolar</h2>
+        <p>Un espacio de aprendizaje, conservación y colaboración. Conecta con la naturaleza y descubre cómo cultivar vida.</p>
+        <div style="display:flex; gap:12px; justify-content:center; margin-top:18px;">
+          <button class="cta-button" id="explorarBtn">Explorar Plantas</button>
+          <a class="cta-button" href="#contacto" style="background:transparent;border:2px solid rgba(255,255,255,0.18); color:var(--white)">Contacto</a>
+        </div>
+      </div>
+
+      <!-- onda inferior para transición suave -->
+      <svg class="wave-down" viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#f9f8f4" d="M0,32 C220,90 445,0 720,32 C995,64 1220,0 1440,36 L1440 70 L0 70 Z"></path>
+      </svg>
+    </section>
+    
+    
+    <!--QUE ES UN HUERTO-->
+    <section id="que-es" class="info-huerto-section">
+    <div class="huerto-container">
+        
+        <div class="huerto-text">
+            <h2>¿Qué es un Huerto?</h2>
+
+            <p class="intro">
+                Un <strong>huerto escolar</strong> es mucho más que un espacio donde se cultivan plantas.  
+                Es un laboratorio vivo donde los estudiantes **observan, experimentan y se conectan** con los procesos que sostienen la vida.
+            </p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Aprendizaje Activo</h3>
+                    <p>
+                        Permite comprender de forma práctica temas de biología, nutrición, sostenibilidad
+                        y el cuidado de los recursos naturales.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Bienestar Escolar</h3>
+                    <p>
+                        Fomenta la colaboración, reduce el estrés y ayuda a crear un ambiente escolar más pacífico
+                        y con sentido de comunidad.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Impacto Ambiental</h3>
+                    <p>
+                        Un huerto ayuda a mejorar la calidad del aire, atraer polinizadores y promover hábitos
+                        responsables para el planeta.
+                    </p>
+                </div>
+            </div>
+
+            <p class="closing">
+                En conjunto, convierte a la escuela en un espacio más verde, saludable y consciente,
+                donde todos pueden participar y aprender del mundo natural que los rodea.
+            </p>
+        </div>
+
+        <div class="huerto-image">
+            <img src="img-listado-huertos-escolares.jpg" alt="Huerto escolar">
+        
+        
+        <div class="huerto-stat">
+    <div class="stat-number">85%</div>
+    <p class="stat-text">de los estudiantes mejora su comprensión ambiental cuando participa en un huerto escolar.</p>
+    </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- VIDA DE UNA PLANTA (ejemplo de contenido) -->
+    <section id="vida-planta" class="vida-planta-section fade-section">
+    <div class="planta-title-area">
+        <h2>La Vida de una Planta</h2>
+        <p class="planta-subtitle">
+            Un ciclo sorprendente que transforma una simple semilla en un ser vivo esencial para nuestro planeta.
+        </p>
+        <div class="title-divider"></div>
+    </div>
+
+    <div class="planta-container">
+
+        <!-- Columna texto -->
+        <div class="planta-text">
+            <p>
+                El ciclo de vida de una planta comienza con algo diminuto: una semilla. Dentro de ella existe un
+                embrión cargado de información genética y energía suficiente para dar inicio a la vida. Cuando la
+                semilla encuentra las condiciones ideales —agua, aire y temperatura adecuada— ocurre la
+                <strong>germinación</strong>, el primer paso hacia el crecimiento.
+            </p>
+
+            <p>
+                A partir de ahí, la planta desarrolla su <strong>raíz</strong>, encargada de absorber agua y nutrientes,
+                mientras el <strong>tallo</strong> emerge para sostener hojas que captarán la luz solar. Gracias a la
+                fotosíntesis, la planta produce su propio alimento, generando oxígeno y manteniendo el equilibrio del
+                ecosistema.
+                <div class="planta-image-container">
+            <img src="planta.jpg" alt="Ciclo de vida de una planta" class="planta-image">
+            </div>
+            </p>
+
+            <p>
+                Con el tiempo, la planta alcanza la <strong>madurez</strong>, florece y produce frutos que contienen nuevas
+                semillas. Así se completa un ciclo perfecto que continúa una y otra vez.
+            </p>
+
+            <ul class="planta-benefits-list">
+                <li><span>🌞</span> Las hojas convierten luz en energía gracias a la fotosíntesis.</li>
+                <li><span>🌱</span> En un huerto, la planta recibe cuidados que fortalecen su desarrollo.</li>
+                <li><span>🌼</span> Cada flor es una futura semilla o fruto.</li>
+                <li><span>🌿</span> Una planta sana enriquece el suelo y atrae vida como insectos benéficos.</li>
+            </ul>
+
+            <div class="planta-curiosidad">
+                <h4>Dato Curioso</h4>
+                <p>
+                    ¡Algunas plantas pueden comunicarse entre sí! Liberan sustancias químicas para advertir a otras
+                    plantas sobre plagas o cambios en el clima.
+                </p>
+            </div>
+        </div>
+
+        <!-- Columna imagen -->
+        
+        
+           
+            
+        </div>
+    </div>
+</section>
+
+
+    <!-- PLANTAS: buscador, filtros y grid -->
+    <section id="plantas" class="plant-section">
+      <h2>Nuestras Plantas</h2>
+
+      <div class="search-container">
+        <input id="searchPlant" type="text" placeholder="Buscar plantas..." aria-label="Buscar plantas">
+        <button id="searchBtn" title="Buscar"><i style="font-weight:700; font-size:14px; color:white">🔎</i></button>
+      </div>
+
+      <div class="filter-buttons" aria-hidden="false">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="hortalizas">Hortalizas</button>
+        <button class="filter-btn" data-filter="hierbas">Hierbas</button>
+        <button class="filter-btn" data-filter="flores">Flores</button>
+      </div>
+
+      <div id="plantContainer" class="plant-container" aria-live="polite">
+        <!-- tarjetas generadas por JS -->
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="gallery-section">
+      <h2>Galería del Huerto</h2>
+
+      <div class="gallery-container" id="galleryContainer">
+        <!-- fotos generadas por JS -->
+      </div>
+
+      <div class="gallery-controls">
+        <button id="prevPhoto" aria-label="Foto anterior">◀</button>
+        <div class="photo-counter"><span id="currentPhoto">1</span> / <span id="totalPhotos">0</span></div>
+        <button id="nextPhoto" aria-label="Siguiente foto">▶</button>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact-section">
+      <h2>Contacto y Participación</h2>
+
+      <div class="participa-huerto-intro fade-section">
+    <h3 class="participa-title">¿Por qué deberías participar en el Huerto Escolar?</h3>
+    <p class="participa-text">
+        Ser parte del huerto escolar es mucho más que sembrar plantas. Es una experiencia donde aprendes a cuidar la 
+        naturaleza, desarrollas habilidades para la vida real y contribuyes directamente a mejorar el entorno de tu 
+        escuela. Cada semilla que cultivas representa crecimiento, responsabilidad y la oportunidad de ver los frutos 
+        de tu propio esfuerzo.
+    </p>
+
+    <div class="participa-benefits">
+        <div class="participa-card">
+            <span>🌱</span>
+            <h4>Aprendizaje práctico</h4>
+            <p>Descubre cómo funcionan las plantas y el suelo mientras trabajas con tus propias manos.</p>
+        </div>
+
+        <div class="participa-card">
+            <span>🌎</span>
+            <h4>Impacto ambiental real</h4>
+            <p>Ayuda a crear espacios verdes que limpian el aire y apoyan a la biodiversidad.</p>
+        </div>
+
+        <div class="participa-card">
+            <span>🤝</span>
+            <h4>Trabajo en equipo</h4>
+            <p>Convive con compañeros, comparte ideas y crea proyectos que dejan huella en tu escuela.</p>
+        </div>
+    </div>
+
+    <div class="participa-quote">
+        <p>
+            “Un huerto escolar no solo cultiva plantas… cultiva personas más conscientes, responsables y conectadas con su entorno.”
+        </p>
+    </div>
+</div>
+
+
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Información de contacto</h3>
+          <p><strong>Dirección:</strong> CBTis 14, [Dirección completa]</p>
+          <p><strong>Teléfono:</strong> [Número de contacto]</p>
+          <p><strong>Email:</strong> huerto@cbtis14.edu.mx</p>
+
+          <div style="margin-top:14px">
+            <h4 style="color:var(--tan)"</h4>
+            <div style="display:flex; gap:12px; margin-top:8px">
+              <a href="#" aria-label="facebook"></a>
+              <a href="#" aria-label="instagram"></a>
+              <a href="#" aria-label="twitter"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="volunteer-form">
+          <h3>¿Quieres ser voluntario?</h3>
+          <form id="volunteerForm">
+            <div class="form-group">
+              <input type="text" id="name" placeholder="Nombre completo" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder="Correo electrónico" required>
+            </div>
+            <div class="form-group">
+              <textarea id="message" placeholder="¿Por qué quieres participar?" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <h3>Horario del Huerto</h3>
+        <p>Lunes a Viernes: 8:00 am - 3:00 pm</p>
+        <p>Sábados: Actividades especiales</p>
+      </div>
+      <div>
+        <h3>Enlaces rápidos</h3>
+        <ul style="list-style:none; padding-left:0; margin-top:12px">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#plantas">Plantas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Créditos</h3>
+        <p>Desarrollado por los estudiantes de CBTis14</p>
+        <p>&copy; <span id="yearFoot"></span> Huerto Escolar</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal para planta -->
+  <div id="plantModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <button class="close-modal" aria-label="Cerrar" id="closeModal">✕</button>
+      <div id="modalPlantContent"></div>
+    </div>
+  </div>
+
+<script>
+/* =================== Javascript funcional =================== */
+
+
+const plantas = [
+  { id:1, nombre:"Tomate", categoria:"hortalizas", descripcion:"Hortaliza rica en vitamina C. Riego moderado, sol directo parcial.", imagen:"tomate.jpg" },
+  { id:2, nombre:"Albahaca", categoria:"hierbas", descripcion:"Hierba aromática, ideal para acompañar cultivos. Prefiere sol y riego frecuente.", imagen:"Albahaca.jpg" },
+  { id:3, nombre:"Girasol", categoria:"flores", descripcion:"Flor alta y vistosa, necesita sol pleno.", imagen:"Girasol.jpg" },
+  { id:4, nombre:"Lechuga", categoria:"hortalizas", descripcion:"Rápido crecimiento, ideal para huertos escolares.", imagen:"Lechuga.jpg" },
+  { id:5, nombre:"Lavanda", categoria:"flores", descripcion:"Aromática, requiere poco riego.", imagen:"Lavanda.jpg" },
+  { id:6, nombre:"Pimiento", categoria:"hortalizas", descripcion:"Desarrolla un tallo principal firme y produce frutos cuando recibe sol constante y riegos moderados.", imagen:"Pimiento.jpg" },
+  { id:7,  nombre:"Ajo", categoria:"hortalizas", descripcion:"Crece a partir de bulbos que se dividen y engrosan bajo tierra con riegos moderados.", imagen:"Ajo.jpg" },
+  { id:8, nombre:"Zanahoria", categoria:"hortalizas", descripcion:"Se desarrolla en suelos sueltos que facilitan el crecimiento profundo de su raíz.", imagen:"Zanahoria.jpg" },
+  { id:9,  nombre:"Cebolla", categoria:"hortalizas", descripcion:"Forma un bulbo que aumenta de tamaño gradualmente en suelos sueltos y bien drenados.", imagen:"Cebolla.jpg" },
+  { id:10, nombre:"Espinaca", categoria:"hortalizas", descripcion:"Crece rápido en climas frescos y produce hojas continuamente.", imagen:"Espinaca.jpg" },
+  {id:11, nombre:"Calabacín", categoria:"hortalizas", descripcion:"Desarrolla plantas grandes y vigorosas que producen frutos durante toda la temporada.", imagen:"Calabacín.jpg" },
+  { id:12, nombre:"Pepino", categoria:"hortalizas", descripcion:"Crece mediante guías que pueden trepar si se les proporciona soporte.", imagen:"Pepino.jpg" },
+  { id:13, nombre:"Tomillo", categoria:"hierbas", descripcion:"Crece como una planta baja y resistente que forma pequeños tallos leñosos.", imagen:"Tomillo.jpg" },
+  { id:14, nombre:"Perejil", categoria:"hierbas", descripcion:"Tiene crecimiento lento al inicio, pero luego genera muchas hojas si el suelo está húmedo.", imagen:"Perejil.jpg" },
+  { id:15, nombre:"Romero", categoria:"hierbas", descripcion:"Crece como un arbusto pequeño y resistente, ideal para zonas soleadas.", imagen:"Romero.jpg" },
+  { id:16, nombre:"Menta", categoria:"hierbas", descripcion:"Se expande rápidamente por el suelo, formando tallos nuevos con facilidad.", imagen:"Menta.jpg" },
+  { id:17,  nombre:"Petunia", categoria:"flores", descripcion:"Produce flores de manera continua y desarrolla tallos que se extienden formando matas densas.", imagen:"Petunia.jpg" },
+  { id:18, nombre:"Caléndula", categoria:"flores", descripcion:"Produce flores de forma continua y se adapta bien a distintos tipos de suelo.", imagen:"Caléndula.jpg" },
+  { id:19, nombre:"Margarita", categoria:"flores", descripcion:"Forma matas bajas que florecen de manera constante en temporada cálida.", imagen:"Margarita.jpg" },
+  { id:20, nombre:"Capuchina", categoria:"flores", descripcion:"Crece de forma rastrera o trepadora, generando hojas y flores con rapidez.", imagen:"Capuchina.jpg" }
+
+];
+
+/* ---------- RENDER plant cards ---------- */
+const plantContainer = document.getElementById('plantContainer');
+
+function createPlantCard(p){
+  const card = document.createElement('article');
+  card.className = 'plant-card';
+  card.setAttribute('data-cat', p.categoria);
+  card.innerHTML = `
+    <img src="${p.imagen}" alt="${p.nombre}" onerror="this.src='https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=60'">
+    <div class="card-body">
+      <h3>${p.nombre}</h3>
+      <p>${p.descripcion}</p>
+      <div class="plant-meta">
+        <span style="display:inline-block;background:linear-gradient(90deg,var(--moss-green),var(--kombu-green)); color:white; padding:6px 10px; border-radius:999px; font-weight:700">${p.categoria}</span>
+        <button style="margin-left:auto; background:none; border:2px solid var(--tan); padding:6px 10px; border-radius:8px; cursor:pointer" onclick="openModal(${p.id})">Ver</button>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function renderPlants(list){
+  plantContainer.innerHTML = '';
+  if(list.length === 0){
+    plantContainer.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#7a7a7a">No se encontraron plantas.</p>';
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  list.forEach(p => frag.appendChild(createPlantCard(p)));
+  plantContainer.appendChild(frag);
+}
+
+/* inicial */
+renderPlants(plantas);
+
+/* ---------- filtros & busqueda ---------- */
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    applyFilters(f, document.getElementById('searchPlant').value.trim());
+  });
+});
+
+document.getElementById('searchBtn').addEventListener('click', ()=>{
+  const q = document.getElementById('searchPlant').value.trim();
+  const active = document.querySelector('.filter-btn.active').dataset.filter;
+  applyFilters(active, q);
+});
+document.getElementById('searchPlant').addEventListener('keyup', (e)=>{
+  if(e.key === 'Enter'){ document.getElementById('searchBtn').click(); }
+});
+
+function applyFilters(category, query){
+  let result = plantas.slice();
+  if(category && category !== 'all') result = result.filter(p => p.categoria === category);
+  if(query) result = result.filter(p => p.nombre.toLowerCase().includes(query.toLowerCase()));
+  renderPlants(result);
+}
+
+/* ---------- Modal ---------- */
+const modal = document.getElementById('plantModal');
+const modalContent = document.getElementById('modalPlantContent');
+window.openModal = function(id){
+  const p = plantas.find(x=>x.id===id);
+  if(!p) return;
+  modalContent.innerHTML = `
+    <h2 style="color:var(--kombu-green)">${p.nombre}</h2>
+    <img src="${p.imagen}" alt="${p.nombre}" style="width:100%; height:320px; object-fit:cover; border-radius:8px; margin:10px 0" onerror="this.src='https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=60'">
+    <p style="color:#444">${p.descripcion}</p>
+    <p style="margin-top:10px; color:#666; font-size:.95rem">Categoría: <strong>${p.categoria}</strong></p>
+  `;
+  modal.classList.add('show');
+}
+
+document.getElementById('closeModal').addEventListener('click', ()=> modal.classList.remove('show'));
+modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('show') });
+
+/* ---------- GALERÍA (demo) ---------- */
+const galleryContainer = document.getElementById('galleryContainer');
+const photos = [
+  'h1.jpg','h2.jpg','h3.jpg',
+  'h4.jpg','h5.jpg'
+].map((src,i)=>({id:i+1, src}));
+
+let currentIndex = 0;
+
+function renderGallery(){
+  galleryContainer.innerHTML = '';
+  const shown = photos.slice(currentIndex, currentIndex+3);
+  if(shown.length < 3){
+    // wrap-around
+    shown.push(...photos.slice(0, 3 - shown.length));
+  }
+  shown.forEach(p=>{
+    const d = document.createElement('div');
+    d.className = 'gallery-photo';
+    d.style.backgroundImage = `url('${p.src}')`;
+    d.addEventListener('click', ()=>{ alert('Abrir foto ' + p.id) });
+    d.querySelector && d.querySelector('img')?.remove();
+    galleryContainer.appendChild(d);
+  });
+  document.getElementById('currentPhoto').textContent = currentIndex+1;
+  document.getElementById('totalPhotos').textContent = photos.length;
+}
+renderGallery();
+
+document.getElementById('nextPhoto').addEventListener('click', ()=> {
+  currentIndex = (currentIndex + 1) % photos.length;
+  renderGallery();
+});
+document.getElementById('prevPhoto').addEventListener('click', ()=> {
+  currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+  renderGallery();
+});
+
+/* ---------- smooth reveal: IntersectionObserver para cada sección ---------- */
+const secciones = document.querySelectorAll('main section');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+},{threshold:0.18});
+secciones.forEach(s=>observer.observe(s));
+
+/* ---------- formulario voluntariado (demo) ---------- */
+document.getElementById('volunteerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = this.name.value.trim();
+  const email = this.email.value.trim();
+  const msg = this.message.value.trim();
+  // demo: mostrar alerta y reset
+  alert(`Gracias ${name}! Tu solicitud fue recibida. (demo)`);
+  this.reset();
+});
+
+/* ---------- util: scroll al pulsar explorar ---------- */
+document.getElementById('explorarBtn').addEventListener('click', ()=>{
+  document.querySelector('#plantas').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ---------- año del footer ---------- */
+document.getElementById('yearFoot').textContent = new Date().getFullYear();
+
+/* ----------Accessibility: highlight nav link active on scroll ---------- */
+const navLinks = document.querySelectorAll('header nav a');
+const sectionMap = Array.from(navLinks).map(a => {
+  const id = a.getAttribute('href').replace('#','');
+  return {link:a, section: document.getElementById(id)};
+});
+window.addEventListener('scroll', ()=>{
+  let fromTop = window.scrollY + 120;
+  sectionMap.forEach(obj=>{
+    if(!obj.section) return;
+    if(obj.section.offsetTop <= fromTop && obj.section.offsetTop + obj.section.offsetHeight > fromTop){
+      navLinks.forEach(l=>l.classList.remove('active-link'));
+      obj.link.classList.add('active-link');
+    }
+  });
+});
+</script>
+</body>
+</html>
